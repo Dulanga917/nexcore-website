@@ -243,14 +243,6 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  // Soft warning if placeholder config still present
-  if (ADMIN_EMAILS.some((e) => e.includes('YOUR_ADMIN_EMAIL'))) {
-    setGateStatus(
-      'Warning: ADMIN_EMAILS still uses the placeholder. Set your real email in firebase-config.js and firestore.rules.',
-      'error'
-    );
-  }
-
   showPanel(user);
   subscribeMessages();
 });

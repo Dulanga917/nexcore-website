@@ -4,8 +4,7 @@ rules_version = '2';
  * NexCore Firestore Security Rules
  *
  * Admin access is restricted to emails listed in isAdmin().
- * TODO: Replace the placeholder email(s) below with the real owner address(es)
- *       before deploying rules to production.
+ * Keep in sync with ADMIN_EMAILS in public/js/firebase-config.js.
  *
  * Public: can only CREATE documents in /messages (validated fields + size limits).
  * Admin:  can read, update (e.g. mark read), and delete messages.
@@ -22,8 +21,7 @@ service cloud.firestore {
       return isSignedIn()
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          // TODO: Set your real admin Google account email(s) before deploy
-          'YOUR_ADMIN_EMAIL@example.com'
+          'amsdulanga@gmail.com'
         ];
     }
 

@@ -5,10 +5,8 @@
  * Firebase project). Security is enforced by Firestore rules + Auth, not by
  * hiding these values.
  *
- * TODO: Replace placeholder firebaseConfig values with your Firebase Console
- *       Project settings → Your apps → Web app config.
- * TODO: Set ADMIN_EMAILS to your real Google account email(s). Must match
- *       the allow-list in firestore.rules.
+ * Firebase web config is filled from the live Hosting app.
+ * ADMIN_EMAILS must stay in sync with the allow-list in firestore.rules.
  *
  * App Check (reCAPTCHA v3) — optional hardening:
  *   1. Enable App Check in Firebase Console for this web app.
@@ -22,8 +20,7 @@ import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.14.1/firebas
 
 /** Owner Google account email(s) allowed into /admin. Keep in sync with firestore.rules. */
 export const ADMIN_EMAILS = [
-  // TODO: Replace with your real admin email(s) before go-live
-  'YOUR_ADMIN_EMAIL@example.com',
+  'amsdulanga@gmail.com',
 ];
 
 /**
