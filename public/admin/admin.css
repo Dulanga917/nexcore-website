@@ -9,7 +9,7 @@
   --accent: #00f0ff;
   --accent2: #7b5cff;
   --text: #e8eaf0;
-  --muted: #6b7399;
+  --muted: #9aa3c7;
   --danger: #ff5f57;
   --ok: #28ca41;
   --font-display: 'Syne', sans-serif;
@@ -216,6 +216,18 @@ body {
 }
 
 .hidden { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
 
 @media (max-width: 640px) {
   .admin-shell { padding: 2rem 1rem 3rem; }

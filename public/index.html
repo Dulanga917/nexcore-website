@@ -39,6 +39,9 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,7 +56,7 @@
     --accent2: #7b5cff;
     --accent3: #ff3cac;
     --text: #e8eaf0;
-    --muted: #6b7399;
+    --muted: #9aa3c7; /* WCAG AA-friendly on --bg / --surface */
     --font-display: 'Syne', sans-serif;
     --font-mono: 'DM Mono', monospace;
     --font-body: 'Outfit', sans-serif;
@@ -158,11 +161,41 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+  /* Focus visibility (keyboard) */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .nav-links a:focus-visible,
+  .nav-cta:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-ghost:focus-visible,
+  .submit-btn:focus-visible,
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.6rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    z-index: 10000;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
   .service-card:hover {
     background: var(--surface);
     transform: translateY(-2px);
   }
-  .service-card { transition: background 0.3s, transform 0.25s ease; }
 
   /* ── HERO ── */
   .hero {
@@ -415,7 +448,7 @@
     padding: 2.5rem;
     position: relative;
     overflow: hidden;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.25s ease;
     cursor: default;
   }
   .service-card::before {
@@ -930,6 +963,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header>
 <!-- NAV -->
