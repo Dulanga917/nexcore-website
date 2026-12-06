@@ -59,7 +59,7 @@
     --font-body: 'Outfit', sans-serif;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
   body {
     background: var(--bg);
@@ -138,6 +138,31 @@
     transition: background 0.2s, color 0.2s;
   }
   .nav-cta:hover { background: var(--accent); color: var(--bg); }
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    width: 42px; height: 42px;
+    cursor: pointer;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 5px;
+  }
+  .nav-toggle span {
+    display: block; width: 18px; height: 2px; background: currentColor;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .service-card:hover {
+    background: var(--surface);
+    transform: translateY(-2px);
+  }
+  .service-card { transition: background 0.3s, transform 0.25s ease; }
 
   /* ── HERO ── */
   .hero {
@@ -393,7 +418,6 @@
     transition: background 0.3s;
     cursor: default;
   }
-  .service-card:hover { background: var(--surface); }
   .service-card::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0;
@@ -854,15 +878,54 @@
     .pricing-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
   }
+  @media (max-width: 900px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-cta { display: none; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(5,8,16,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a {
+      display: block;
+      padding: 0.9rem 1.5rem;
+    }
+  }
   @media (max-width: 768px) {
     nav { padding: 1.2rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero { padding: 7rem 1.5rem 3rem; min-height: auto; }
+    .hero-stats { gap: 1.5rem; }
     .container { padding: 0 1.5rem; }
     .services-grid { grid-template-columns: 1fr; }
     .process-steps { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2.5rem 1.5rem; }
+  }
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 2.4rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-ghost { text-align: center; }
+    .stat-num { font-size: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .marquee-track { animation: none; }
+    .t-cursor { animation: none; }
+    .hero-glow, .hero-glow2 { animation: none; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -872,7 +935,10 @@
 <!-- NAV -->
 <nav aria-label="Primary">
   <a class="logo" href="/">Nex<span>Core</span></a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
     <li><a href="#services">Services</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#team">Team</a></li>
@@ -1448,21 +1514,61 @@
 </footer>
 
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
   document.querySelectorAll('[data-year]').forEach((el) => {
     el.textContent = String(new Date().getFullYear());
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal (skipped when reduced motion — CSS already shows content)
+  if (!reduceMotion) {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+  }
+
+  // Mobile nav
+  const navToggle = document.getElementById('nav-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  function closeNav() {
+    if (!navToggle || !primaryNav) return;
+    primaryNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+  }
+  navToggle?.addEventListener('click', () => {
+    const open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  primaryNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
+
+  // Active nav highlight on scroll
+  const sectionIds = ['services', 'work', 'team', 'process', 'testimonials', 'faq', 'contact'];
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  function updateActiveNav() {
+    const offset = 100;
+    let current = sectionIds[0];
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top - offset <= 0) current = id;
+    }
+    navAnchors.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 </script>
 <script type="module" src="/js/contact.js"></script>
 </body>
