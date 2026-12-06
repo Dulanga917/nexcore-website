@@ -887,6 +887,16 @@ footer {
     transform: none;
   }
 }
+@media (max-height: 860px) and (min-width: 1025px) {
+  .hero { min-height: auto; padding-top: 6.5rem; padding-bottom: 3rem; }
+  .hero-visual {
+    width: min(340px, 32vw);
+    top: 50%;
+    transform: translateY(-45%);
+  }
+  .terminal-body { padding: 1rem 1.2rem; font-size: 0.72rem; line-height: 1.7; }
+  .hero-stats { margin-top: 2.5rem; }
+}
 @media (max-width: 1024px) {
   .hero-visual { display: none; }
   .hero-content { max-width: 100%; }
