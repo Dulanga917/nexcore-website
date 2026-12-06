@@ -532,6 +532,99 @@
   .tech-pill:hover { border-color: var(--accent); color: var(--accent); }
   .tech-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
+  /* ── PORTFOLIO ── */
+  #work { padding: 7rem 0; background: var(--bg2); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .case-card { border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+  .case-visual {
+    height: 160px;
+    background:
+      linear-gradient(135deg, rgba(0,240,255,0.18), rgba(123,92,255,0.12)),
+      linear-gradient(180deg, var(--surface2), var(--bg));
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-end; padding: 1rem 1.2rem;
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .case-body { padding: 1.5rem 1.4rem 1.8rem; }
+  .case-body h3 {
+    font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+    color: #fff; margin-bottom: 0.8rem;
+  }
+  .case-label {
+    font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 0.35rem;
+  }
+  .case-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; }
+
+  /* ── TEAM ── */
+  #team { padding: 7rem 0; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .team-member { border: 1px solid var(--border); background: var(--surface); padding: 1.8rem 1.5rem; }
+  .team-avatar {
+    width: 64px; height: 64px; margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; color: var(--bg); font-size: 1.2rem;
+  }
+  .team-member h3 { font-family: var(--font-display); font-size: 1.05rem; color: #fff; margin-bottom: 0.25rem; }
+  .team-role { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .team-member p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── FAQ ── */
+  #faq { padding: 7rem 0; background: var(--bg2); }
+  .faq-list { margin-top: 3rem; max-width: 800px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 1.3rem 0;
+    font-family: var(--font-display); font-weight: 700; color: #fff;
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono); color: var(--accent); font-size: 1.2rem;
+  }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { color: var(--muted); padding: 0 0 1.3rem; font-size: 0.92rem; max-width: 64ch; }
+
+  /* ── PRICING / ENGAGEMENT ── */
+  #pricing { padding: 7rem 0; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .pricing-card {
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .pricing-card.featured { border-color: rgba(0,240,255,0.35); }
+  .pricing-card h3 { font-family: var(--font-display); font-size: 1.2rem; color: #fff; }
+  .pricing-price {
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .pricing-card p { color: var(--muted); font-size: 0.9rem; }
+  .pricing-card ul { list-style: none; margin: 0.6rem 0 1.2rem; }
+  .pricing-card li {
+    font-size: 0.88rem; color: var(--muted); padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pricing-card li::before { content: '▸ '; color: var(--accent); }
+  .pricing-card .btn-primary, .pricing-card .btn-ghost { text-align: center; margin-top: auto; }
+
   /* ── TESTIMONIALS ── */
   #testimonials { padding: 7rem 0; }
   .testimonials-grid {
@@ -719,7 +812,10 @@
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .about-grid { grid-template-columns: 1fr; }
     .process-steps { grid-template-columns: repeat(2, 1fr); }
-    .testimonials-grid { grid-template-columns: 1fr; }
+    .testimonials-grid,
+    .portfolio-grid,
+    .team-grid,
+    .pricing-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
   }
   @media (max-width: 768px) {
@@ -741,9 +837,11 @@
   <div class="logo">Nex<span>Core</span></div>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#team">Team</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="#tech">Stack</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Get a Quote</a>
@@ -1036,6 +1134,126 @@
   </div>
 </section>
 
+<!-- PORTFOLIO / CASE STUDIES (illustrative — replace with real engagements) -->
+<section id="work">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Case Studies</h2>
+      <p class="sample-note" style="margin-top:1rem">Illustrative case studies — replace with real client work</p>
+    </div>
+    <div class="portfolio-grid">
+      <article class="case-card reveal">
+        <div class="case-visual" role="img" aria-label="Abstract gradient representing a data platform">Data platform</div>
+        <div class="case-body">
+          <h3>Analytics pipeline rebuild</h3>
+          <div class="case-label">Problem</div>
+          <p>Overnight batch jobs and fragile scripts made reporting slow and error-prone for a growing product team.</p>
+          <div class="case-label">Result</div>
+          <p>Event-driven pipelines with monitored jobs — fresher dashboards and fewer firefights for engineering.</p>
+        </div>
+      </article>
+      <article class="case-card reveal">
+        <div class="case-visual" role="img" aria-label="Abstract gradient representing cloud infrastructure" style="background:linear-gradient(135deg, rgba(123,92,255,0.22), rgba(255,60,172,0.12)), linear-gradient(180deg, var(--surface2), var(--bg));">Cloud migration</div>
+        <div class="case-body">
+          <h3>Cloud migration &amp; hardening</h3>
+          <div class="case-label">Problem</div>
+          <p>Legacy VMs and manual deploys blocked releases and made recovery planning unclear.</p>
+          <div class="case-label">Result</div>
+          <p>Containerized services, IaC baselines, and a calmer release cadence with clearer rollback paths.</p>
+        </div>
+      </article>
+      <article class="case-card reveal">
+        <div class="case-visual" role="img" aria-label="Abstract gradient representing a product app" style="background:linear-gradient(135deg, rgba(0,240,255,0.12), rgba(255,60,172,0.2)), linear-gradient(180deg, var(--surface2), var(--bg));">Product build</div>
+        <div class="case-body">
+          <h3>Customer portal launch</h3>
+          <div class="case-label">Problem</div>
+          <p>Support relied on spreadsheets and email threads; customers lacked self-serve status and billing visibility.</p>
+          <div class="case-label">Result</div>
+          <p>A secure web portal with auth, tickets, and invoices — less inbox noise for the ops team.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">People</div>
+      <h2 class="section-title">The Team Behind NexCore</h2>
+      <p class="sample-note" style="margin-top:1rem">Placeholder profiles — update names, roles, and bios</p>
+    </div>
+    <div class="team-grid">
+      <article class="team-member reveal">
+        <div class="team-avatar" aria-hidden="true">DA</div>
+        <h3>Dulanga Aththanayake</h3>
+        <div class="team-role">Founder · Engineering</div>
+        <p>Full-stack and product engineering with a focus on shipping reliable web and mobile systems from Colombo.</p>
+      </article>
+      <article class="team-member reveal">
+        <div class="team-avatar" aria-hidden="true" style="background:linear-gradient(135deg, var(--accent2), var(--accent3));">CX</div>
+        <h3>Delivery Lead</h3>
+        <div class="team-role">Engagement · Delivery</div>
+        <p>Keeps scopes honest, demos on schedule, and stakeholders aligned across discovery through launch.</p>
+      </article>
+      <article class="team-member reveal">
+        <div class="team-avatar" aria-hidden="true" style="background:linear-gradient(135deg, var(--accent3), var(--accent));">SE</div>
+        <h3>Security &amp; Cloud</h3>
+        <div class="team-role">Infrastructure · Hardening</div>
+        <p>Architects pragmatic cloud baselines, CI/CD, and security reviews without drowning teams in ceremony.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT MODELS -->
+<section id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center">Engagement</div>
+      <h2 class="section-title">How We Work Together</h2>
+      <p class="sample-note" style="margin-top:1rem;justify-content:center;display:flex">Indicative models — final scope priced after discovery</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="pricing-card reveal">
+        <h3>Project build</h3>
+        <div class="pricing-price">Fixed scope</div>
+        <p>Ideal when outcomes and milestones are clear up front.</p>
+        <ul>
+          <li>Discovery → roadmap → delivery</li>
+          <li>Milestone demos</li>
+          <li>Handover &amp; docs</li>
+        </ul>
+        <a href="#contact" class="btn-ghost">Request a quote</a>
+      </article>
+      <article class="pricing-card featured reveal">
+        <h3>Embedded squad</h3>
+        <div class="pricing-price">Monthly retainer</div>
+        <p>A dedicated pod that plugs into your backlog and rituals.</p>
+        <ul>
+          <li>Shared sprint cadence</li>
+          <li>Product + engineering pairing</li>
+          <li>Flexible capacity</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Talk to us</a>
+      </article>
+      <article class="pricing-card reveal">
+        <h3>Advisory &amp; audits</h3>
+        <div class="pricing-price">Time-boxed</div>
+        <p>Architecture reviews, security hardening, or cloud cost / reliability audits.</p>
+        <ul>
+          <li>Written findings</li>
+          <li>Prioritized backlog</li>
+          <li>Optional remediation</li>
+        </ul>
+        <a href="#contact" class="btn-ghost">Book a review</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS (sample copy — replace with real client quotes) -->
 <section id="testimonials">
   <div class="container">
@@ -1078,6 +1296,38 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Questions We Hear Often</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>How do engagements usually start?</summary>
+        <p>We begin with a short discovery call, then a written proposal covering scope, timeline, and commercial model. No obligation until both sides sign.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Do you work with startups and established companies?</summary>
+        <p>Yes. We partner with early teams shipping their first product as well as organizations modernizing legacy systems — the engagement model flexes to fit.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Where is NexCore based?</summary>
+        <p>We are based in Colombo, Sri Lanka (Asia/Colombo), and collaborate remotely with clients in other regions as needed.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How quickly can you start?</summary>
+        <p>Kickoff timing depends on current capacity and scope. Share your timeline in the contact form and we will confirm a realistic start window.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Who owns the code and IP?</summary>
+        <p>Client-owned IP is the default for project work unless a separate agreement says otherwise. We document handover and credentials at close-out.</p>
+      </details>
     </div>
   </div>
 </section>
