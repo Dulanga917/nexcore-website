@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — NexCore</title>
+  <meta name="description" content="How NexCore collects and uses information from the website and contact form." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Lightweight page chrome until styles.css is extracted in Section 8 */
+    :root {
+      --bg: #050810; --surface: #0d1426; --border: rgba(255,255,255,0.06);
+      --accent: #00f0ff; --text: #e8eaf0; --muted: #6b7399;
+      --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace; --font-body: 'Outfit', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-weight: 300; line-height: 1.7; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: #fff; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #fff; margin: 2rem 0 0.5rem; }
+    .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; }
+    h2 { font-family: var(--font-display); font-size: 1.15rem; color: #fff; margin: 2rem 0 0.6rem; }
+    p, li { color: var(--muted); margin-bottom: 0.8rem; }
+    ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="logo" href="/">Nex<span>Core</span></a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated · <span data-year></span></p>
+
+    <p>NexCore (“we”, “us”) operates this website and the contact form used to request project inquiries.</p>
+
+    <h2>Information we collect</h2>
+    <p>When you submit the contact form, we collect the details you provide: name, email, company (optional), service interest, and project brief. We may also store a limited user-agent string for spam diagnostics.</p>
+
+    <h2>How we use information</h2>
+    <ul>
+      <li>To respond to your inquiry and discuss potential work</li>
+      <li>To operate and secure the website (including spam prevention)</li>
+      <li>To notify the site owner of new messages</li>
+    </ul>
+
+    <h2>Storage &amp; access</h2>
+    <p>Messages are stored in Google Firebase (Firestore) for the project that hosts this site. Access to message contents is limited to authenticated owner accounts configured for administration.</p>
+
+    <h2>Cookies &amp; analytics</h2>
+    <p>This site does not use advertising cookies. Authentication cookies may be set only when an administrator signs in to the private admin area.</p>
+
+    <h2>Third parties</h2>
+    <p>We use Google Firebase for hosting, authentication (admin only), and database services. Their processing is governed by Google’s applicable terms and privacy documentation.</p>
+
+    <h2>Contact</h2>
+    <p>Privacy questions: <a href="mailto:hello@nexcore.io">hello@nexcore.io</a>.</p>
+
+    <p style="margin-top:2.5rem"><a href="/">← Back to home</a> · <a href="/terms.html">Terms of Use</a></p>
+  </main>
+  <script>
+    document.querySelectorAll('[data-year]').forEach((el) => {
+      el.textContent = String(new Date().getFullYear());
+    });
+  </script>
+</body>
+</html>

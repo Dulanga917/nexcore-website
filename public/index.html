@@ -222,8 +222,19 @@
   /* hero stats */
   .hero-stats {
     margin-top: 4rem;
-    display: flex; gap: 3rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
     animation: fadeSlideUp 0.8s 0.4s ease both;
+    position: relative;
+  }
+  .sample-note {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: 100%;
+    margin-bottom: 0.4rem;
+    opacity: 0.85;
   }
   .stat-item { }
   .stat-num {
@@ -578,6 +589,8 @@
     color: var(--muted);
   }
   .contact-details li .icon { color: var(--accent); width: 16px; text-align: center; }
+  .contact-details a { color: var(--muted); text-decoration: none; }
+  .contact-details a:hover { color: var(--accent); }
 
   .contact-form { display: flex; flex-direction: column; gap: 1.2rem; position: relative; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
@@ -754,18 +767,19 @@
       <a href="#contact" class="btn-primary">Start a Project</a>
       <a href="#services" class="btn-ghost">Explore Services</a>
     </div>
-    <div class="hero-stats">
+    <div class="hero-stats" aria-label="Sample statistics for illustration">
+      <p class="sample-note">Sample figures — replace with verified metrics</p>
       <div class="stat-item">
         <div class="stat-num">200<span>+</span></div>
-        <div class="stat-label">Projects Shipped</div>
+        <div class="stat-label">Projects Shipped*</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">98<span>%</span></div>
-        <div class="stat-label">Client Retention</div>
+        <div class="stat-label">Client Retention*</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">12<span>yr</span></div>
-        <div class="stat-label">Industry Experience</div>
+        <div class="stat-label">Industry Experience*</div>
       </div>
     </div>
   </div>
@@ -885,7 +899,7 @@
         <h3>Cybersecurity</h3>
         <p>Comprehensive security audits, penetration testing, and implementation of zero-trust architectures to protect your critical assets.</p>
         <div class="service-tags">
-          <span class="tag">Pen Testing</span><span class="tag">Zero Trust</span><span class="tag">SOC 2</span><span class="tag">SIEM</span>
+          <span class="tag">Pen Testing</span><span class="tag">Zero Trust</span><span class="tag">Hardening</span><span class="tag">SIEM</span>
         </div>
       </div>
 
@@ -934,12 +948,12 @@
         <div class="about-card-main">
           <div class="about-img-placeholder">
             <div class="circuit-lines"></div>
-            <span style="position:relative;z-index:1">// NEXCORE HQ — EST. 2013</span>
+            <span style="position:relative;z-index:1">// NEXCORE — COLOMBO</span>
           </div>
         </div>
         <div class="about-float-badge">
-          <div class="float-num">12+</div>
-          <div class="float-txt">Years of Excellence</div>
+          <div class="float-num">SL</div>
+          <div class="float-txt">Based in Sri Lanka</div>
         </div>
       </div>
       <div class="about-text reveal">
@@ -951,7 +965,7 @@
           <li>Dedicated engineering teams embedded in your workflow</li>
           <li>Agile delivery with biweekly sprint demos and full transparency</li>
           <li>Security-first architecture on every engagement</li>
-          <li>24/7 monitoring and support SLAs up to 99.99% uptime</li>
+          <li>Monitoring and support plans tailored to each engagement</li>
         </ul>
       </div>
     </div>
@@ -1022,12 +1036,13 @@
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- TESTIMONIALS (sample copy — replace with real client quotes) -->
 <section id="testimonials">
   <div class="container">
     <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 0;">
       <div class="section-label" style="justify-content:center">Client Stories</div>
       <h2 class="section-title">Trusted by Teams<br/>That Move Fast</h2>
+      <p class="sample-note" style="margin-top:1rem;justify-content:center;display:flex">Sample testimonials for layout — replace with verified quotes</p>
     </div>
     <div class="testimonials-grid">
       <div class="testimonial-card reveal">
@@ -1076,10 +1091,9 @@
         <h2>Let's Build Something Remarkable</h2>
         <p>Tell us about your project. We'll get back to you within 24 hours with a tailored proposal.</p>
         <ul class="contact-details">
-          <li><span class="icon">✉</span> hello@nexcore.io</li>
-          <li><span class="icon">☎</span> +1 (800) NEX-CORE</li>
-          <li><span class="icon">◎</span> San Francisco · London · Singapore</li>
-          <li><span class="icon">◷</span> Mon–Fri, 9AM–6PM (your timezone)</li>
+          <li><span class="icon">✉</span> <a href="mailto:hello@nexcore.io">hello@nexcore.io</a></li>
+          <li><span class="icon">◎</span> Colombo, Sri Lanka</li>
+          <li><span class="icon">◷</span> Mon–Fri, 9:00–18:00 (Asia/Colombo)</li>
         </ul>
       </div>
       <div class="reveal">
@@ -1135,12 +1149,10 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Nex<span>Core</span></div>
-  <p class="footer-copy">© 2025 NexCore IT Solutions. All rights reserved.</p>
+  <p class="footer-copy">© <span data-year></span> NexCore IT Solutions. All rights reserved.</p>
   <ul class="footer-links">
-    <li><a href="#">Privacy</a></li>
-    <li><a href="#">Terms</a></li>
-    <li><a href="#">Careers</a></li>
-    <li><a href="#">Blog</a></li>
+    <li><a href="/privacy.html">Privacy</a></li>
+    <li><a href="/terms.html">Terms</a></li>
   </ul>
 </footer>
 
@@ -1156,6 +1168,10 @@
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 </script>
 <script type="module" src="/js/contact.js"></script>
 </body>
