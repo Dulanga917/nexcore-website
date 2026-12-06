@@ -40,20 +40,21 @@ navToggle?.addEventListener('click', () => {
 });
 primaryNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
 
-const sectionIds = ['services', 'work', 'team', 'process', 'testimonials', 'faq', 'contact'];
+/* Must match document order so scroll-spy picks the visible section */
+const sectionIds = ['services', 'process', 'work', 'team', 'testimonials', 'faq', 'contact'];
 const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
 
 function updateActiveNav() {
   if (!navAnchors.length) return;
-  const offset = 100;
-  let current = sectionIds[0];
+  const offset = 120;
+  let current = '';
   for (const id of sectionIds) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (el.getBoundingClientRect().top - offset <= 0) current = id;
   }
   navAnchors.forEach((a) => {
-    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+    a.classList.toggle('active', current !== '' && a.getAttribute('href') === `#${current}`);
   });
 }
 
