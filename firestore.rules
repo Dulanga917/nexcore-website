@@ -62,8 +62,13 @@ service cloud.firestore {
       // Anyone can submit a new message (create only)
       allow create: if isValidMessageCreate();
 
-      // Only verified admin can read / update / delete
-      allow read, update, delete: if isAdmin();
+      // Only verified admin can read / delete
+      allow read, delete: if isAdmin();
+
+      // Admin may only toggle the `read` flag (mark as read / unread)
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
     }
 
     // Deny everything else by default

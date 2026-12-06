@@ -65,10 +65,16 @@ function formatWhen(createdAt) {
   if (!createdAt) return '—';
   const date = typeof createdAt.toDate === 'function' ? createdAt.toDate() : new Date(createdAt);
   if (Number.isNaN(date.getTime())) return '—';
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date);
+  // Prefer Asia/Colombo (site owner locale); falls back gracefully if unsupported
+  try {
+    return new Intl.DateTimeFormat('en-LK', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Colombo',
+    }).format(date);
+  } catch {
+    return date.toLocaleString();
+  }
 }
 
 function matchesFilters(msg) {
@@ -110,18 +116,19 @@ function renderMessages() {
     li.dataset.id = msg.id;
 
     const name = [msg.firstName, msg.lastName].filter(Boolean).join(' ') || 'Unknown';
+    const company = msg.company ? ` · ${msg.company}` : '';
     li.innerHTML = `
       <div class="message-meta">
         <span class="from">${escapeHtml(name)}</span>
-        <span class="email">${escapeHtml(msg.email || '')}</span>
+        <span class="email">${escapeHtml(msg.email || '')}${escapeHtml(company)}</span>
         <span class="service">${escapeHtml(msg.service || '')}</span>
-        <span class="when">${escapeHtml(formatWhen(msg.createdAt))}</span>
-        ${msg.read ? '' : '<span class="service">Unread</span>'}
+        <span class="when" title="Asia/Colombo">${escapeHtml(formatWhen(msg.createdAt))}</span>
+        ${msg.read ? '<span class="service">Read</span>' : '<span class="service">Unread</span>'}
       </div>
       <p class="message-brief">${escapeHtml(msg.brief || '')}</p>
       <div class="message-actions">
         ${msg.read
-          ? ''
+          ? `<button type="button" class="btn btn-sm btn-ghost" data-action="unread">Mark unread</button>`
           : `<button type="button" class="btn btn-sm" data-action="read">Mark read</button>`}
         <button type="button" class="btn btn-sm btn-danger" data-action="delete">Delete</button>
       </div>
@@ -139,8 +146,8 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-async function markRead(id) {
-  await updateDoc(doc(db, 'messages', id), { read: true });
+async function markRead(id, read = true) {
+  await updateDoc(doc(db, 'messages', id), { read: Boolean(read) });
 }
 
 async function removeMessage(id) {
@@ -213,7 +220,8 @@ els.list?.addEventListener('click', async (event) => {
   const id = item?.dataset.id;
   if (!id) return;
   try {
-    if (btn.dataset.action === 'read') await markRead(id);
+    if (btn.dataset.action === 'read') await markRead(id, true);
+    if (btn.dataset.action === 'unread') await markRead(id, false);
     if (btn.dataset.action === 'delete') await removeMessage(id);
   } catch (err) {
     console.error(err);

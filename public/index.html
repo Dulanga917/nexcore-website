@@ -606,6 +606,17 @@
   .contact-status[data-type="success"] { color: #28ca41; }
   .contact-status[data-type="error"] { color: #ff5f57; }
   .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .field-error {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #ff5f57;
+    letter-spacing: 0.02em;
+  }
+  .form-group input[aria-invalid="true"],
+  .form-group textarea[aria-invalid="true"],
+  .form-group select[aria-invalid="true"] {
+    border-color: #ff5f57;
+  }
 
   .form-group input, .form-group textarea, .form-group select {
     background: var(--surface);

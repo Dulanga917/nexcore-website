@@ -1,20 +1,19 @@
 /**
  * Contact form → Firestore `messages` collection
- * Spam protection: honeypot field + client-side rate limiting.
- * App Check is optional (see firebase-config.js).
+ * Validation + loading/success/error UX + honeypot + client rate limiting.
  */
-import {
-  db,
-  // APP_CHECK_SITE_KEY — enable App Check in firebase-config.js when keys exist
-} from './firebase-config.js';
+import { db } from './firebase-config.js';
 import {
   collection,
   addDoc,
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-const RATE_LIMIT_MS = 60 * 1000; // 1 submission per minute per browser
+const RATE_LIMIT_MS = 60 * 1000;
 const RATE_LIMIT_KEY = 'nexcore_contact_last_submit';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const BRIEF_MIN = 20;
+const BRIEF_MAX = 5000;
 
 function getFormEl() {
   return document.getElementById('contact-form');
@@ -26,6 +25,24 @@ function setStatus(message, type) {
   el.textContent = message || '';
   el.dataset.type = type || '';
   el.hidden = !message;
+}
+
+function clearFieldErrors(form) {
+  form.querySelectorAll('.field-error').forEach((n) => n.remove());
+  form.querySelectorAll('[aria-invalid="true"]').forEach((n) => {
+    n.removeAttribute('aria-invalid');
+  });
+}
+
+function showFieldError(input, message) {
+  if (!input) return;
+  input.setAttribute('aria-invalid', 'true');
+  const err = document.createElement('span');
+  err.className = 'field-error';
+  err.textContent = message;
+  err.id = `${input.id || input.name}-error`;
+  input.setAttribute('aria-describedby', err.id);
+  input.parentElement?.appendChild(err);
 }
 
 function isRateLimited() {
@@ -41,7 +58,7 @@ function markSubmitted() {
   try {
     localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
   } catch {
-    /* ignore quota / private mode */
+    /* ignore */
   }
 }
 
@@ -62,6 +79,46 @@ function readFields(form) {
   };
 }
 
+function validate(form, fields) {
+  clearFieldErrors(form);
+  let ok = true;
+
+  if (!fields.firstName) {
+    showFieldError(form.querySelector('[name="firstName"]'), 'First name is required.');
+    ok = false;
+  }
+  if (!fields.lastName) {
+    showFieldError(form.querySelector('[name="lastName"]'), 'Last name is required.');
+    ok = false;
+  }
+  if (!fields.email) {
+    showFieldError(form.querySelector('[name="email"]'), 'Email is required.');
+    ok = false;
+  } else if (!EMAIL_RE.test(fields.email) || fields.email.length > 254) {
+    showFieldError(form.querySelector('[name="email"]'), 'Enter a valid email address.');
+    ok = false;
+  }
+  if (!fields.service) {
+    showFieldError(form.querySelector('[name="service"]'), 'Select a service.');
+    ok = false;
+  }
+  if (!fields.brief) {
+    showFieldError(form.querySelector('[name="brief"]'), 'Project brief is required.');
+    ok = false;
+  } else if (fields.brief.length < BRIEF_MIN) {
+    showFieldError(
+      form.querySelector('[name="brief"]'),
+      `Please add a bit more detail (at least ${BRIEF_MIN} characters).`
+    );
+    ok = false;
+  } else if (fields.brief.length > BRIEF_MAX) {
+    showFieldError(form.querySelector('[name="brief"]'), `Keep the brief under ${BRIEF_MAX} characters.`);
+    ok = false;
+  }
+
+  return ok;
+}
+
 export async function handleContactSubmit(event) {
   event.preventDefault();
   const form = event.currentTarget || getFormEl();
@@ -70,9 +127,9 @@ export async function handleContactSubmit(event) {
   const btn = form.querySelector('.submit-btn');
   setStatus('', '');
 
-  // Honeypot: silently "succeed" for bots without writing to Firestore
   if (honeypotFilled(form)) {
     form.reset();
+    clearFieldErrors(form);
     setStatus('Message sent. We will get back to you soon.', 'success');
     return;
   }
@@ -83,16 +140,16 @@ export async function handleContactSubmit(event) {
   }
 
   const fields = readFields(form);
-
-  // Minimal checks for Section 1; fuller UX validation lands in Section 2
-  if (!fields.firstName || !fields.lastName || !fields.email || !fields.service || fields.brief.length < 20) {
-    setStatus('Please fill required fields (project brief needs at least 20 characters).', 'error');
+  if (!validate(form, fields)) {
+    setStatus('Please fix the highlighted fields and try again.', 'error');
+    form.querySelector('[aria-invalid="true"]')?.focus();
     return;
   }
 
   const previousLabel = btn ? btn.textContent : '';
   if (btn) {
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     btn.textContent = 'Sending…';
   }
 
@@ -105,6 +162,7 @@ export async function handleContactSubmit(event) {
     });
     markSubmitted();
     form.reset();
+    clearFieldErrors(form);
     setStatus('Message sent. We will get back to you within 24 hours.', 'success');
   } catch (err) {
     console.error('Contact submit failed:', err);
@@ -112,6 +170,7 @@ export async function handleContactSubmit(event) {
   } finally {
     if (btn) {
       btn.disabled = false;
+      btn.removeAttribute('aria-busy');
       btn.textContent = previousLabel || 'Send Message →';
     }
   }
@@ -119,7 +178,15 @@ export async function handleContactSubmit(event) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = getFormEl();
-  if (form) {
-    form.addEventListener('submit', handleContactSubmit);
-  }
+  if (!form) return;
+  form.addEventListener('submit', handleContactSubmit);
+
+  // Clear field error as the user edits
+  form.addEventListener('input', (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (!target.matches('input, textarea, select')) return;
+    target.removeAttribute('aria-invalid');
+    target.parentElement?.querySelector('.field-error')?.remove();
+  });
 });
