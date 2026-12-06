@@ -1,0 +1,74 @@
+rules_version = '2';
+
+/**
+ * NexCore Firestore Security Rules
+ *
+ * Admin access is restricted to emails listed in isAdmin().
+ * TODO: Replace the placeholder email(s) below with the real owner address(es)
+ *       before deploying rules to production.
+ *
+ * Public: can only CREATE documents in /messages (validated fields + size limits).
+ * Admin:  can read, update (e.g. mark read), and delete messages.
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Admin allow-list (must match ADMIN_EMAILS in public/js/firebase-config.js) ──
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          // TODO: Set your real admin Google account email(s) before deploy
+          'YOUR_ADMIN_EMAIL@example.com'
+        ];
+    }
+
+    function isValidMessageCreate() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'firstName', 'lastName', 'email', 'company',
+          'service', 'brief', 'createdAt', 'read', 'userAgent'
+        ])
+        && data.firstName is string
+        && data.firstName.size() >= 1
+        && data.firstName.size() <= 80
+        && data.lastName is string
+        && data.lastName.size() >= 1
+        && data.lastName.size() <= 80
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('.*@.*\\..*')
+        && data.company is string
+        && data.company.size() <= 120
+        && data.service is string
+        && data.service.size() >= 1
+        && data.service.size() <= 80
+        && data.brief is string
+        && data.brief.size() >= 20
+        && data.brief.size() <= 5000
+        && data.createdAt == request.time
+        && data.read == false
+        && data.userAgent is string
+        && data.userAgent.size() <= 512;
+    }
+
+    // Contact messages
+    match /messages/{messageId} {
+      // Anyone can submit a new message (create only)
+      allow create: if isValidMessageCreate();
+
+      // Only verified admin can read / update / delete
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
