@@ -1,0 +1,19 @@
+{
+  "name": "nexcore-website-functions",
+  "description": "Cloud Functions for NexCore contact email notifications",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "lint": "echo \"no lint configured\"",
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1",
+    "nodemailer": "^6.9.15"
+  },
+  "private": true
+}

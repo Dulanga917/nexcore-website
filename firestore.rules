@@ -1,0 +1,72 @@
+rules_version = '2';
+
+/**
+ * NexCore Firestore Security Rules
+ *
+ * Admin access is restricted to emails listed in isAdmin().
+ * Keep in sync with ADMIN_EMAILS in public/js/firebase-config.js.
+ *
+ * Public: can only CREATE documents in /messages (validated fields + size limits).
+ * Admin:  can read, update (e.g. mark read), and delete messages.
+ *
+ * Note: field name `service` is accessed via bracket notation because `service`
+ * is a reserved keyword in rules language.
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'amsdulanga@gmail.com'
+        ];
+    }
+
+    function isValidMessageCreate() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'firstName', 'lastName', 'email', 'company',
+          'service', 'brief', 'createdAt', 'read', 'userAgent'
+        ])
+        && data.firstName is string
+        && data.firstName.size() >= 1
+        && data.firstName.size() <= 80
+        && data.lastName is string
+        && data.lastName.size() >= 1
+        && data.lastName.size() <= 80
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('.*@.*[.].*')
+        && data.company is string
+        && data.company.size() <= 120
+        && data['service'] is string
+        && data['service'].size() >= 1
+        && data['service'].size() <= 80
+        && data.brief is string
+        && data.brief.size() >= 20
+        && data.brief.size() <= 5000
+        && data.createdAt == request.time
+        && data.read == false
+        && data.userAgent is string
+        && data.userAgent.size() <= 512;
+    }
+
+    match /messages/{messageId} {
+      allow create: if isValidMessageCreate();
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

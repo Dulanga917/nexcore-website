@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — NexCore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <a class="logo" href="/">Nex<span>Core</span></a>
+        <h1>Admin Access</h1>
+        <p class="muted">Owner sign-in only · not linked from the public site</p>
+      </div>
+      <button type="button" id="admin-signout" class="btn btn-ghost hidden">Sign out</button>
+    </header>
+
+    <section id="admin-gate" class="panel" aria-labelledby="gate-title">
+      <h2 id="gate-title">Sign in with Google</h2>
+      <p>
+        Only allow-listed owner emails can open the inbox. Configure
+        <code>ADMIN_EMAILS</code> in <code>public/js/firebase-config.js</code>
+        and the matching list in <code>firestore.rules</code>.
+      </p>
+      <button type="button" id="admin-signin" class="btn">Sign in with Google</button>
+      <p id="gate-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="admin-panel" class="panel hidden" aria-labelledby="panel-title">
+      <div class="toolbar">
+        <h2 id="panel-title" style="flex:1;margin:0;">Messages</h2>
+        <span id="admin-user" class="muted"></span>
+      </div>
+      <div class="toolbar">
+        <label class="sr-only" for="message-search">Search messages</label>
+        <input id="message-search" type="search" placeholder="Search name, email, brief…" autocomplete="off" />
+        <label class="sr-only" for="message-filter">Filter messages</label>
+        <select id="message-filter" class="filter-select">
+          <option value="all">All</option>
+          <option value="unread">Unread</option>
+          <option value="read">Read</option>
+        </select>
+      </div>
+      <ul id="message-list" class="message-list"></ul>
+      <p id="message-empty" class="empty">No messages yet.</p>
+    </section>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
