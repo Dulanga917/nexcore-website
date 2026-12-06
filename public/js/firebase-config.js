@@ -31,12 +31,13 @@ export const ADMIN_EMAILS = [
  * Project: nexcore-website-2026 (see .firebaserc)
  */
 export const firebaseConfig = {
-  apiKey: 'YOUR_FIREBASE_API_KEY',
+  // Public web config from the live Firebase Hosting app (safe in client code).
+  apiKey: 'AIzaSyBkVsNqzi_hhveeG4RRGpi7IwW_EwzOtew',
   authDomain: 'nexcore-website-2026.firebaseapp.com',
   projectId: 'nexcore-website-2026',
-  storageBucket: 'nexcore-website-2026.appspot.com',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_FIREBASE_APP_ID',
+  storageBucket: 'nexcore-website-2026.firebasestorage.app',
+  messagingSenderId: '30670352110',
+  appId: '1:30670352110:web:a0dc9599febbe28c1c4dff',
 };
 
 /**
